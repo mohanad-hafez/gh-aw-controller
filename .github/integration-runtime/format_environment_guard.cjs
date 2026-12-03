@@ -4,6 +4,7 @@ const {SOURCE,MAKE}=require('./format_phase_controller.cjs'),hash=b=>crypto.crea
 function prepareEnvironment(){
  const source=process.env.FORMAT_SOURCE_ROOT;assert(source,'Missing frozen formatter source binding');assert.equal(hash(fs.readFileSync(path.join(source,'Makefile'))),MAKE,'Formatter source Makefile differs');assert.equal(process.env.FORMAT_MAKEFILE_SHA256,MAKE,'Formatter profile differs');
  const tools='/tmp/gh-aw/format-installed-tools',record=JSON.parse(fs.readFileSync(tools+'/manifest.json'));assert.equal(record.source_ref,SOURCE);assert.equal(hash(fs.readFileSync(tools+'/golangci-lint')),record.sha256,'Prepared source linter differs');assert.equal(hash(fs.readFileSync(tools+'/actionlint')),record.actionlint_sha256,'Source-installed actionlint differs');
+ for(const name of ["actionlint","gosec","govulncheck","gopls","golangci-lint","shellcheck"]){assert.equal(hash(fs.readFileSync(tools+'/'+name)),record.tools?.[name],'Source-installed tool differs: '+name);}
  const formatter=path.join(source,'actions/setup/js/node_modules/.bin');assert(fs.existsSync(formatter+'/prettier'),'Pinned source formatter missing');const packageFile=path.join(source,'actions/setup/js/node_modules/prettier/package.json');assert.equal(JSON.parse(fs.readFileSync(packageFile)).version,'3.9.10','Source formatter version differs');
  // This revision invokes the source-local formatter directly. Do not force
  // unrelated compiler package-metadata reads into offline mode.
