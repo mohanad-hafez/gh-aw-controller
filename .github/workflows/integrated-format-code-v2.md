@@ -131,7 +131,10 @@
       "engine": {
         "id": "copilot",
         "model": "gpt-4.1",
-        "max-turns": 3
+        "max-turns": 3,
+        "env": {
+          "GH_AW_ENGINE_CWD": "${{ github.workspace }}"
+        }
       },
       "report-as-issue": false,
       "continue-on-error": false
