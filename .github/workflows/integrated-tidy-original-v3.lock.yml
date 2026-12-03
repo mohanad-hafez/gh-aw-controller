@@ -1,0 +1,12 @@
+name: Tidy original v3
+on:
+  push:
+    branches: [integrated-tidy-registration-20261203-v3]
+  workflow_dispatch:
+jobs:
+  registration:
+    if: ${{ false }}
+    runs-on: ubuntu-24.04
+    steps:
+      - run: 'true'
+# Registration 1
