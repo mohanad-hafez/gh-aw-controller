@@ -1,0 +1,26 @@
+{
+  "name": "Register glossary-maintainer.lock.yml",
+  "on": {
+    "push": {
+      "branches": [
+        "isolated-workflow-registration-20261203-v2"
+      ]
+    },
+    "workflow_dispatch": {}
+  },
+  "permissions": {},
+  "env": {
+    "REGISTRATION_REVISION": "1"
+  },
+  "jobs": {
+    "registration": {
+      "if": "${{ false }}",
+      "runs-on": "ubuntu-24.04",
+      "steps": [
+        {
+          "run": "true"
+        }
+      ]
+    }
+  }
+}
