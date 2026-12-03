@@ -77,7 +77,8 @@
       ],
       "toolsets": [
         "default"
-      ]
+      ],
+      "mode": "gh-proxy"
     },
     "edit": true,
     "bash": [
@@ -247,7 +248,8 @@
       "current": true,
       "fetch-depth": 1
     }
-  ]
+  ],
+  "private": true
 }
 ---
 This invocation performs the complete frozen Tidy task below in the owned mohanad-hafez/gh-aw-controller repository. The model starts in the complete source Git repository at ${{ github.workspace }}/tidy-source. All original relative paths and make commands refer to that source directory. The source code is github/gh-aw@739720af31599b10e63bb596f243cb824d000683; no source repair or reference answer is supplied. Search for Tidy PRs only in the owned target and keep the original title/label predicate. Publish only against the experimental base integrated-tidy-full-20261203-v3. Do not write to github/gh-aw. The source validation rules remain available in AGENTS.md and referenced skills. Use the configured source create_pull_request or push_to_pull_request_branch safe output for publication, as the source Tidy workflow requests. Do not use shell push or commit.
