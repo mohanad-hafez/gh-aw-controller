@@ -1,0 +1,26 @@
+{
+  "name": "Register daily-skill-optimizer.lock.yml",
+  "on": {
+    "push": {
+      "branches": [
+        "isolated-tidy-registration-20261203-v4"
+      ]
+    },
+    "workflow_dispatch": {}
+  },
+  "permissions": {},
+  "env": {
+    "REGISTRATION_REVISION": "1"
+  },
+  "jobs": {
+    "registration": {
+      "if": "${{ false }}",
+      "runs-on": "ubuntu-24.04",
+      "steps": [
+        {
+          "run": "true"
+        }
+      ]
+    }
+  }
+}
