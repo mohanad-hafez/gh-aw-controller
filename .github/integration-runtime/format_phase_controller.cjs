@@ -25,4 +25,5 @@ async function main(args=process.argv.slice(2)){
  const code=async()=>{assert.equal(hash(fs.readFileSync(path.join(source,'Makefile'))),MAKE,'Model changed source command');const started=process.hrtime.bigint(),r=cp.spawnSync('make',['fmt'],{cwd:source,env:process.env,encoding:'utf8',maxBuffer:30000000,timeout:Math.max(1,deadline-Date.now()),killSignal:'SIGTERM'});const result={command:['make','fmt'],exit_code:r.status,error:r.error?.message||null,signal:r.signal||null,seconds:Number(process.hrtime.bigint()-started)/1e9,stdout:r.stdout||'',stderr:r.stderr||'',direct_model_calls:0};fs.writeFileSync(dir+'/make-fmt.json',JSON.stringify(result,null,2));return result;};
  return orchestrate({now:Date.now,deadline,model,code,outputs:()=>fs.existsSync(queue)?fs.readFileSync(queue,'utf8'):'',save:x=>fs.writeFileSync(dir+'/RESULT.json',JSON.stringify(x,null,2))});
 }
-if(require.main===module)main().catch(e=>{process.stderr.write('format-controller: '+e.message+'\n');process.exitCode=1;});module.exports={orchestrate,SOURCE,MAKE};
+module.exports={orchestrate,SOURCE,MAKE};
+if(require.main===module)main().catch(e=>{process.stderr.write('format-controller: '+e.message+'\n');process.exitCode=1;});
