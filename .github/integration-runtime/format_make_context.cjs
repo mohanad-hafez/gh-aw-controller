@@ -8,7 +8,7 @@ function nativeTestEnvironment(args,original){
  env.NO_PROXY=env.no_proxy='localhost,127.0.0.1,::1';return{env,test:true,removed_credentials:removed};
 }
 async function run(args=process.argv.slice(2)){
- const context=nativeTestEnvironment(args,process.env);
+ const context=nativeTestEnvironment(args,process.env);require('./format_node24.cjs').prepare(context.env);
  if(context.test&&process.env.FORMAT_TEST_BRIDGE_SOCKET){
   const fs=require('fs'),assert=require('assert/strict'),bridge=require('./format_test_bridge.cjs');
   assert.equal(process.env.FORMAT_TEST_BRIDGE_SOCKET,bridge.SOCKET);assert.equal(fs.realpathSync(process.cwd()),fs.realpathSync(process.env.FORMAT_SOURCE_ROOT));
