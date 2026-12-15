@@ -2,7 +2,7 @@
 const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process'),crypto=require('node:crypto'),assert=require('node:assert/strict');
 const {phaseArguments,parseOutputs}=require('./lock_phase_controller.cjs');
 const hash=b=>crypto.createHash('sha256').update(b).digest('hex');
-const SOURCE='789cc9c2da60fca3b4e0396591c7179be3b5d9eb',MAKE='bfe406f21bb641b3f952825b5a749e898e4964eab12e3f3dc3d85c1549488628';
+const SOURCE='898375580698aaf111237b61f8dd1825cb947f0a',MAKE='bfe406f21bb641b3f952825b5a749e898e4964eab12e3f3dc3d85c1549488628';
 const TERMINAL=new Set(['create_pull_request','push_to_pull_request_branch','noop']);
 async function orchestrate(io){
  const result={version:1,source_ref:SOURCE,status:'running',phases:[],code_commands:[],started_at:new Date(io.now()).toISOString()};let history='';
