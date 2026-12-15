@@ -12,7 +12,7 @@ function prepareEnvironment(){
  // This revision invokes the source-local formatter directly. Do not force
  // unrelated compiler package-metadata reads into offline mode.
  process.env.PATH=formatter+path.delimiter+tools+path.delimiter+process.env.PATH;
- const directory='/tmp/gh-aw/format-tools';fs.mkdirSync(directory,{recursive:true});const wrapper=directory+'/make',script=path.join(__dirname,'format_make_context.cjs');fs.writeFileSync(wrapper,'#!/bin/sh\nexec '+JSON.stringify(process.execPath)+' '+JSON.stringify(script)+' "$@"\n',{mode:0o755});process.env.PATH=directory+path.delimiter+process.env.PATH;
- fs.mkdirSync('/tmp/gh-aw/format-controller',{recursive:true});fs.writeFileSync('/tmp/gh-aw/format-controller/environment.json',JSON.stringify({source,source_ref:SOURCE,makefile_sha256:MAKE,formatter:'3.9.10',test_context:'Same fixed private-temporary-filesystem source test worker in both arms, original command and failures preserved.'}));return{source,source_ref:SOURCE,makefile_sha256:MAKE};
+ const node24=require('./format_node24.cjs').prepare(process.env);const directory='/tmp/gh-aw/format-tools';fs.mkdirSync(directory,{recursive:true});const wrapper=directory+'/make',script=path.join(__dirname,'format_make_context.cjs');fs.writeFileSync(wrapper,'#!/bin/sh\nexec '+JSON.stringify(node24.binary)+' '+JSON.stringify(script)+' "$@"\n',{mode:0o755});process.env.PATH=directory+path.delimiter+process.env.PATH;
+ fs.mkdirSync('/tmp/gh-aw/format-controller',{recursive:true});fs.writeFileSync('/tmp/gh-aw/format-controller/environment.json',JSON.stringify({node24,source,source_ref:SOURCE,makefile_sha256:MAKE,formatter:'3.9.10',test_context:'Same fixed private-temporary-filesystem source test worker in both arms, original command and failures preserved.'}));return{source,source_ref:SOURCE,makefile_sha256:MAKE};
 }
 module.exports={prepareEnvironment,bindEngineWorkingDirectory};

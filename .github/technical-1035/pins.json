@@ -1,0 +1,11 @@
+{
+  "format_node24.cjs": "603808e57daa5dfc288abf199efee0d47c9b9afaf7b1138400123de411b49f53",
+  "format_make_context.cjs": "f349691ff55eb47753fa91c544bf6160bf459d69e175f01af5f597aeab5eecf0",
+  "format_environment_guard.cjs": "a65682e0411fbccee174b092889022375875054784d7362f8093c3349459dc11",
+  "format_test_bridge.cjs": "aa42ed7a1deeba65cd794d48f1db3dfee956535e3ede5fb5230a7c78354e7cb5",
+  "format_test_bridge.test.cjs": "f1a2f6041714855663cd8098889907efaf8d58e6bf71f4fe0ffb6c0427b270ea",
+  "format_isolated_test_worker.cjs": "397ca44ca92838d6680c5a6f75cece9d1bb41e9997bf89165d184b6ad62ed3ee",
+  "format_phase_controller.cjs": "048518596553624a1056612280c6d16c6f3ca749480a1f5316cb6014cef1ef15",
+  "lock_phase_controller.cjs": "3b398deb145df67f910be5c34a1f95a46f4c4d567be8300dab31fdeed6a855e7",
+  "source-manifest.json": "fae6a69be02d78a317fd921f95a3cf5077ab9e9d93d39d20fcce9d38ce9039fb"
+}
