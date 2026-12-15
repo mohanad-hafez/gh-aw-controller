@@ -1,0 +1,80 @@
+name: Formatter runtime check
+on:
+  push:
+    branches:
+      - g7c1-technical-1035
+permissions: {}
+jobs:
+  lint:
+    if: github.repository == 'mohanad-hafez/gh-aw-controller' && github.actor == 'mohanad-hafez' && github.actor_id == '162078482' && github.run_attempt == '1' && github.ref == 'refs/heads/g7c1-technical-1035'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 42
+    steps:
+      - name: Fetch pinned public sources
+        shell: bash
+        run: |-
+          set -euo pipefail
+          env -i HOME="$HOME" PATH="/opt/hostedtoolcache/node/24.22.3/x64/bin:/opt/hostedtoolcache/go/1.27.4/x64/bin:/usr/local/bin:/usr/bin:/bin:$HOME/go/bin" \
+            CI=true GITHUB_WORKSPACE="$GITHUB_WORKSPACE" GITHUB_REPOSITORY="$GITHUB_REPOSITORY" GITHUB_SHA="$GITHUB_SHA" GITHUB_REF="$GITHUB_REF" GITHUB_EVENT_NAME=push GITHUB_ACTIONS=true \
+            RUNNER_TEMP="$RUNNER_TEMP" RUNNER_TOOL_CACHE="$RUNNER_TOOL_CACHE" RUNNER_OS="$RUNNER_OS" RUNNER_ARCH="$RUNNER_ARCH" \
+            FORMAT_SOURCE_ROOT="$GITHUB_WORKSPACE/format-source" GOROOT=/opt/hostedtoolcache/go/1.27.4/x64 \
+            GOMODCACHE="$GITHUB_WORKSPACE/format-source/.integration-test-cache/mod" GOCACHE="$GITHUB_WORKSPACE/format-source/.integration-test-cache/build" npm_config_cache="$GITHUB_WORKSPACE/format-source/.integration-test-cache/npm" \
+            /bin/bash -euo pipefail <<'TECHNICAL_SCRIPT'
+          set -euo pipefail
+          export GIT_TERMINAL_PROMPT=0 GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null
+          test "$GITHUB_REPOSITORY" = "mohanad-hafez/gh-aw-controller"
+          test "$GITHUB_REF" = "refs/heads/g7c1-technical-1035"
+          test "$RUNNER_TOOL_CACHE" = /opt/hostedtoolcache
+          test "$(node -v)" = v24.22.3
+          test "$(go version)" = "go version go1.27.4 linux/amd64"
+          fetch() {
+            local dir="$1" sha="$2"
+            git init -q "$dir"
+            git -C "$dir" remote add origin "https://github.com/mohanad-hafez/gh-aw-controller.git"
+            git -C "$dir" -c credential.helper= fetch --no-tags --depth=1 origin "$sha"
+            git -C "$dir" checkout --quiet --detach FETCH_HEAD
+            test "$(git -C "$dir" rev-parse HEAD)" = "$sha"
+          }
+          fetch . "$GITHUB_SHA"
+          fetch format-source 789cc9c2da60fca3b4e0396591c7179be3b5d9eb
+          node .github/technical-1035/runner.cjs prepare
+          (cd format-source && export SOURCE_REF=789cc9c2da60fca3b4e0396591c7179be3b5d9eb && git update-ref refs/remotes/origin/main "$SOURCE_REF" && test "$(git rev-parse origin/main)" = "$SOURCE_REF")
+          TECHNICAL_SCRIPT
+      - name: Install native development dependencies
+        shell: bash
+        run: |-
+          set -euo pipefail
+          env -i HOME="$HOME" PATH="/opt/hostedtoolcache/node/24.22.3/x64/bin:/opt/hostedtoolcache/go/1.27.4/x64/bin:/usr/local/bin:/usr/bin:/bin:$HOME/go/bin" \
+            CI=true GITHUB_WORKSPACE="$GITHUB_WORKSPACE" GITHUB_REPOSITORY="$GITHUB_REPOSITORY" GITHUB_SHA="$GITHUB_SHA" GITHUB_REF="$GITHUB_REF" GITHUB_EVENT_NAME=push GITHUB_ACTIONS=true \
+            RUNNER_TEMP="$RUNNER_TEMP" RUNNER_TOOL_CACHE="$RUNNER_TOOL_CACHE" RUNNER_OS="$RUNNER_OS" RUNNER_ARCH="$RUNNER_ARCH" \
+            FORMAT_SOURCE_ROOT="$GITHUB_WORKSPACE/format-source" GOROOT=/opt/hostedtoolcache/go/1.27.4/x64 \
+            GOMODCACHE="$GITHUB_WORKSPACE/format-source/.integration-test-cache/mod" GOCACHE="$GITHUB_WORKSPACE/format-source/.integration-test-cache/build" npm_config_cache="$GITHUB_WORKSPACE/format-source/.integration-test-cache/npm" \
+            /bin/bash -euo pipefail <<'TECHNICAL_SCRIPT'
+          cd format-source
+          make deps-dev
+          TECHNICAL_SCRIPT
+      - name: Bind both Node binaries and restore the frozen schema
+        shell: bash
+        run: |-
+          set -euo pipefail
+          env -i HOME="$HOME" PATH="/opt/hostedtoolcache/node/24.22.3/x64/bin:/opt/hostedtoolcache/go/1.27.4/x64/bin:/usr/local/bin:/usr/bin:/bin:$HOME/go/bin" \
+            CI=true GITHUB_WORKSPACE="$GITHUB_WORKSPACE" GITHUB_REPOSITORY="$GITHUB_REPOSITORY" GITHUB_SHA="$GITHUB_SHA" GITHUB_REF="$GITHUB_REF" GITHUB_EVENT_NAME=push GITHUB_ACTIONS=true \
+            RUNNER_TEMP="$RUNNER_TEMP" RUNNER_TOOL_CACHE="$RUNNER_TOOL_CACHE" RUNNER_OS="$RUNNER_OS" RUNNER_ARCH="$RUNNER_ARCH" \
+            FORMAT_SOURCE_ROOT="$GITHUB_WORKSPACE/format-source" GOROOT=/opt/hostedtoolcache/go/1.27.4/x64 \
+            GOMODCACHE="$GITHUB_WORKSPACE/format-source/.integration-test-cache/mod" GOCACHE="$GITHUB_WORKSPACE/format-source/.integration-test-cache/build" npm_config_cache="$GITHUB_WORKSPACE/format-source/.integration-test-cache/npm" \
+            /bin/bash -euo pipefail <<'TECHNICAL_SCRIPT'
+          node .github/technical-1035/stage.cjs
+          node .github/technical-1035/restore.cjs
+          TECHNICAL_SCRIPT
+      - name: Check Node and run make fmt and make lint in isolation
+        shell: bash
+        run: |-
+          set -euo pipefail
+          env -i HOME="$HOME" PATH="/opt/hostedtoolcache/node/24.22.3/x64/bin:/opt/hostedtoolcache/go/1.27.4/x64/bin:/usr/local/bin:/usr/bin:/bin:$HOME/go/bin" \
+            CI=true GITHUB_WORKSPACE="$GITHUB_WORKSPACE" GITHUB_REPOSITORY="$GITHUB_REPOSITORY" GITHUB_SHA="$GITHUB_SHA" GITHUB_REF="$GITHUB_REF" GITHUB_EVENT_NAME=push GITHUB_ACTIONS=true \
+            RUNNER_TEMP="$RUNNER_TEMP" RUNNER_TOOL_CACHE="$RUNNER_TOOL_CACHE" RUNNER_OS="$RUNNER_OS" RUNNER_ARCH="$RUNNER_ARCH" \
+            FORMAT_SOURCE_ROOT="$GITHUB_WORKSPACE/format-source" GOROOT=/opt/hostedtoolcache/go/1.27.4/x64 \
+            GOMODCACHE="$GITHUB_WORKSPACE/format-source/.integration-test-cache/mod" GOCACHE="$GITHUB_WORKSPACE/format-source/.integration-test-cache/build" npm_config_cache="$GITHUB_WORKSPACE/format-source/.integration-test-cache/npm" \
+            /bin/bash -euo pipefail <<'TECHNICAL_SCRIPT'
+          node .github/technical-1035/runner.cjs execute
+          TECHNICAL_SCRIPT
